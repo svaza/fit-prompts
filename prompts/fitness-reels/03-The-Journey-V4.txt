@@ -1,0 +1,125 @@
+THE JOURNEY  /  V4 · 60 fps
+
+Create and deliver a finished vertical sports recap Reel. Fly a glowing comet through real GPS routes in chronological order. Pause at each race for one sweep of a light along the course. Pull back to a rotating globe with four full seconds of stationary totals. Use code to animate the data and render the files. This prompt stands alone.
+
+SETTINGS  /  Edit these lines or give the same choices in ordinary language.
+
+Period = ask
+Year = current
+Month = ask if needed
+Theme = default
+Display name = auto
+Profile picture = auto
+Source = Intervals.icu
+Activities = runs
+Units = metric
+Audio = original
+Races = auto
+Duration = auto
+Preview = show and continue
+
+HOW TO TAKE THE REQUEST
+
+Use the athlete’s latest explicit instructions first, then their edited settings, then the defaults. Do not read examples as choices. Parse phrases such as “April last year, orange, use my uploaded photo” directly. Ask once for unresolved essentials. For example, “Which calendar month or year should I use? You can also give me a name, photo and theme.” Skip any question already answered. If the athlete says “use defaults” with no period, choose the current calendar year. For month mode with no month, ask which month. Do not require a form.
+
+Choose one calendar month or one calendar year. Use the athlete’s local date at execution. For Year, accept current, current year, this year, last year, previous year or a four-digit year. A named month alone uses the current year. For Month, accept a name or 1–12. “This month” and “last month” resolve both fields, including the January rollover. An explicit month plus year implies month mode. A year supplied on its own implies year mode. The default Year field alone does not resolve an unanswered Period. Resolve conflicting choices before querying. Never silently use a rolling 30-day or 12-month period.
+
+Filter by each activity’s local start, from the first day inclusive to the next calendar boundary exclusive. Include leap days. For a current period include only completed activities through now, give the actual cutoff and label the recap “TO DATE” where space permits. Keep future calendar slots empty. For a future period, missing date context that changes the selection, or no matching records, explain and ask for a usable period or data. Never substitute another date. Use the resolved year for annual recaps and the month plus year for monthly recaps. Match all titles, captions, covers and filenames to the selected period. Never print the settings or placeholders on the Reel.
+
+IDENTITY AND OPTIONS
+
+• Display name can be exact text, auto or off. Auto uses the athlete’s authorized display name if known. Otherwise ask once or leave it off.
+• For Profile picture, accept an uploaded image, a named authorized profile photo, auto, initials or off. Auto prefers the user’s designated image, then an available authorized athlete portrait, then initials from the chosen name. If no image or initials are available, omit the avatar. For a specifically requested missing photo, ask for it. Crop to a circle without stretching, keep the face visible and preserve its natural colors unless asked otherwise. Reflow the header when an element is hidden. Fit long names and preserve spelling and diacritics. Never infer identity from a sample.
+
+• For Source, accept Intervals.icu, Garmin Connect, Strava or an uploaded dataset with activity summaries and routes. Honor the selected source.
+• For Activities, accept all, runs, runs + walks + hikes or an explicit sport list. The runs filter includes road, trail, treadmill, indoor and virtual running. Use the same filter for charts, counts, races and totals.
+• For Units, accept metric (km, m, min/km) or imperial (mi, ft, min/mi).
+• For Audio, accept original, a user-supplied audio file or silent.
+• For Preview, accept show and continue, wait for approval or skip.
+• For Races, accept auto, none or an explicit list of activity IDs, links, names or dates.
+• For Duration, accept auto or a requested number of seconds. Preserve the full race windows and the four-second ending.
+
+THEME  /  Resolve once before drawing
+
+Default look — Midnight #04060D, soft navy atmosphere #101C33, ivory type #FFFAF2, secondary type #B4C3D5, distant tracks #A1CDEC, live routes #FF610E, accent #FF763B, hot trail #FFB769, core #FFF6D7, race #FFBA23 and race type #FFCA55.
+
+Accept “default”, a named color, a #RRGGBB value, a color list, or named roles such as background, ink, primary, secondary and highlight. Default preserves this design. For a custom theme build one coherent set of colors for the whole Reel, including the cover and previews. Explicit role assignments take priority. For an unlabeled list, take the first as primary and assign the others by contrast and hue. Derive missing roles. A supplied reference may guide the layout without overriding the chosen palette.
+
+• For a single non-neutral color, preserve its hue. Use a near-neutral tint or deep shade for the background, a contrasting ink, muted secondary text and fine rules, a saturated active stroke, a related highlight and a near-white hot core. Derive lighter and darker shades in OKLCH or a similar perceptual color space, reducing chroma where needed. Keep the default light or dark mood unless the user specifies one. For orange, use burnt orange through amber and peach. A light version can use #FFF8F0, #25160C, #B7450A and #FF781F. A dark version can use #110B08, #FFF5EC, #FF721F and #FFD18C.
+• For a single black, white or neutral gray seed or a fully neutral palette, remove all color casts from generated graphics, including glows and particles. Black uses #070707, #303030, #909090, #D6D6D6 and #FFFFFF from background through highlight. For white, reverse the lightness hierarchy. For gray, choose a light or dark surface with clear contrast. Keep the photo natural unless the user requests grayscale.
+• Apply role colors everywhere. Carry the palette into the horizon, mesh, particles, trail, route glow, progress ticks, race typography, moving point and globe rim. Reserve the brightest core for the comet and pointer. Make the race distinct by brightness, halo and stroke width even in monochrome. Check actual composited contrast across gradients. Aim for at least 4.5 to 1 for small text and 3 to 1 for large text and key strokes. Choose a darker or lighter text variant as needed. Include the final role-to-hex mapping with the preview or delivery so the theme can be reused. If a locked palette cannot work, flag the conflict. Avoid clipped glow, unreadable labels and leftover default accents.
+
+DATA AND TOTALS
+
+1. Retrieve all matching activities, including indoor, manual and zero-distance records. Page through results until the source returns an empty page or an explicit end cursor. Track activity IDs, detect repeated pages, remove duplicate records and sort by local start time. Keep separate workouts on identical routes. Count each multisport session once and avoid adding parent and leg totals together.
+2. For each activity collect ID, name, local start, sport and subtype, distance, moving and elapsed seconds, positive elevation gain, race flags and any route. Prefer a full track. Match routes by ID. Use the authorized map stream, a decoded polyline or a FIT, GPX, TCX or GeoJSON track. Read GeoJSON coordinates in longitude, latitude order. Start and end coordinates alone cannot reconstruct a route. If access fails, offer secure sign-in or an export with summaries and track files. Ask before switching sources.
+3. Calculate totals with code from the original activity summaries. Use meters and seconds internally. Sum before rounding. Keep recorded zero values. Treat non-applicable distance and climbing as zero. Flag genuinely missing measurements that could change the result. Never substitute elapsed time for missing moving time without asking. Never derive totals from the displayed geometry.
+4. Report the date range, activity count, real track count, activities without GPS and any expected tracks that failed to download. Keep those cases distinct. For failed downloads, give the dates and ask before rendering an incomplete set. Expected indoor or manual records without GPS do not block export. Include their verified summary values in the totals.
+5. Project GPS coordinates into a local metric plane, center each track and scale uniformly to preserve its shape. Retain the drawing order and any recording gaps. Resample by cumulative path length so the tip moves smoothly. Respect privacy zones. Omit map tiles, coordinates, home labels and private start markers. Use public race names only where appropriate. Never invent GPS paths.
+6. Use one progress value from 0 to 1 for each activity. At each frame sum its unrounded distance, moving seconds and gain multiplied by that progress. Count completed activities as whole numbers. Apply unit conversion only for display, using 1 mile = 1,609.344 m and 1 foot = 0.3048 m. Use two decimals for distance, H:MM:SS for time with unlimited hours, integer gain and M:SS for pace. Keep text widths stable. At the final hold, compare against an independent sum of the filtered records. If data is missing, do not present a partial figure as a verified total.
+
+ACTIVITIES AND RACES
+
+Use only the selected sports. Count verified activities without routes in totals and give them a chronological interval without inventing a path. If a Walk is clearly labeled meditation with no distance or GPS, flag it for review and keep it out of recorded walking distance. If no usable tracks remain, request a route source. For running use “RUNNING RECAP” and “RUN”. For mixed sports use “ACTIVITY RECAP” and “ACTIVITY”. Use matching singular and plural labels.
+
+Identify races before scheduling. Honor explicit choices first. For auto, use source race flags, linked events and unambiguous titles such as a named 10K race series even if its flag is false. Never decide from a round distance or a fast pace alone. Exclude warmups, cooldowns and duplicated imports. Confirm uncertain candidates in one batch. Keep races in chronological order. If none qualify, keep the journey continuous. When Races is none, suppress all spotlights and race-specific styling, retain every activity in the totals and omit the race count from the footer. For a race with missing GPS, request a track or ask about a stats-only pause. Never invent a course or quietly skip a selected race.
+
+TIMING AND DENSITY
+
+At 60 fps, start with a 20-second base duration for a month or 60 seconds for a year. Recompute timing for the data and any duration override. Let D be total seconds and R the race count. Reserve 0.75 s for the opening, 1.75 s for the globe transition and 4.00 s for the final rotation. Give each race a 2.95 s window including its fades and a stable central hold of about 2 s. The remaining D − 6.50 − 2.95 × R seconds are available for ordinary activities. Give any spare time to approaches or a slower flight. With zero ordinary activities, distribute the extra travel time around the race windows.
+
+Distribute the remaining time chronologically. Overlap the approach and departure of adjacent tracks while preserving distinct passes, one contribution per activity and the correct order. In a dense year, allow several tracks at different depths and group progress ticks by month. Keep the comet’s speed independent of activity density. For auto, use D = max(base duration, ceil(6.50 + 2.95 × R + 0.20 × N)), where N counts ordinary activities. This reserves at least 12 frames per ordinary activity. Report any extension. For a conflicting explicit duration, offer a longer cut or ask which races to spotlight. Never drop records, speed through race cards or shorten the final four seconds silently.
+
+VISUAL LAYOUT
+
+Use 1080 × 1920 portrait. Preserve the V4 layout and hierarchy. Center the flight near (534, 873). Fade artwork near y = 432 and y = 1373 to keep the typography clear. Keep at least 65 px of side margin for important text, additional right-hand clearance and the bottom 250 px clear. Check long names and large totals at phone size.
+
+• Header near y = 126. Put an 82 px circular portrait in a fine accent ring, then the athlete’s name in bold DM Sans around 40 px. At upper right use monospaced text like “RUN 03 / 21”, with digits sized for the actual count.
+• Title near y = 370. Use large bold italic condensed type such as Barlow Condensed with the full month and year, or only the year for an annual recap. Fit by measurement. Put the spaced recap label beneath it. For a year, indicate the current month during travel without interrupting the camera.
+• Place the progress strip around y = 1358. Use one segment per activity while readable, with a bright moving tip and distinct race marks. Beneath, show DISTANCE, MOVING TIME and ELEVATION with large, steady tabular numbers, compact units and thin dividers. Show current date and activity distance near y = 1615. Keep the cumulative counters synchronized to the activity sequence.
+• Background. Use sparse stars, subtle grain, a softly lit horizon, fine rolling wireframe hills on either side and small particles with perspective. Keep the center open. Shade all elements from the resolved theme. Avoid unrelated imagery, geographical maps and heavy bloom.
+
+FIRST-PERSON FLIGHT
+
+Open with one luminous comet and a curved trail rising from the lower center. The camera glides forward. Future GPS outlines appear faint and small near the horizon, alternately offset in depth. Bring each into the center, brighten the whole course as it passes, let it grow outward and fade beyond the camera. Preserve every course’s shape. Aim through an open area near the center of each outline. Move the course slightly to align the passage. The comet must never snap to GPS endpoints, trace ordinary route edges, bifurcate or restart between activities.
+
+Use a bright white-hot head with a soft outer halo, a curved tapering tail, fine trailing strands and a few drifting sparks. The head drifts smoothly left, right, up and down, with roughly 185 px total horizontal travel and 130 px vertical travel. Maintain continuous position and velocity across activity changes. Keep a small dark separation from passing lines. Fade the comet out during race holds and into the globe transition.
+
+To reproduce the V4 motion, let a advance smoothly at about 2 radians per second of normal flight, starting at 0. Ease its speed down at a race, hold and resume without resetting. Use these screen coordinates in pixels, with sine arguments in radians.
+
+x = 534 + (77 + 6 sin(0.65a)) sin(1.18a + 0.12 sin(0.75a)) + 18 sin(0.51a)
+y = 873 + (51 + 5 sin(0.46a)) sin(1.44a + 0.19 sin(0.54a)) + 15 sin(0.72a)
+
+Sample the last 1.82 radians of this motion along the tail, bending down toward the foreground by about 495 px. Keep its width and spark brightness subordinate to the head.
+
+RACE WINDOW  /  One pointer, one pass
+
+Slow smoothly into the race. Dim the other courses and landscape. Face the complete route toward the viewer near (521, 869), up to about 697 px on its longest side. Keep its shape intact and illuminate the full outline with the race color. Hold the camera still for the central two seconds. Motion continues only in the highlighted point and its short wake. Keep the race name and local date above the course. Below, temporarily replace cumulative statistics with recorded distance, average pace and elapsed time. Show a longer event or series name in the footer if useful. Use verified official results only when explicitly supplied and identified. For recorded efforts compute moving pace from moving time divided by distance. Do not mislabel recorded elapsed time as an official result. Adapt pace to speed for cycling or use the appropriate sport measure.
+
+Animate one glowing marker for the entire visible race card, including the entrance and exit. At 60 fps a 2.95 s card has 177 frames. Set progress to frame index divided by 176, from 0 to 1 inclusive. Interpolate at constant distance along the chosen visible course. Keep the marker on the transformed path and fade it at the end. Do not animate a second marker.
+
+• Point-to-point course — traverse the complete path once in recorded order.
+• Out-and-back course — keep the entire GPS outline visible. Animate only the outbound leg from start to turnaround, once. Identify the turnaround by the recorded reversal and overlap of the return path. Orient the outbound display bottom to top where practical. Never send the marker back to the start.
+• Loop or repeated laps — trace one complete circuit once, ending naturally at the start for a closed loop. Do not repeat laps, ping-pong or jump across recording gaps. For ambiguous geometry inspect the track and confirm the intended segment if needed.
+
+The marker is visual. Use the full activity for statistics, including its return or additional laps. Resume the previous cumulative totals with the race added exactly once. As a timing check, a card starting on frame 422 ends on frame 598 inclusive. Compute the start from the actual chronological position of each race.
+
+GLOBE FINALE
+
+At D − 5.75 s finish the travel sequence and lock the exact totals. Pull back continuously. Gather all real tracks into a sphere using the same vertices, stagger departures slightly, curve them from local tangent planes onto evenly distributed centers and rotate about a tilted axis. Use a radius of about 376 px near (521, 865), a faint graticule, atmospheric rim, mild perspective and dimmer, thinner rear paths. The globe is an abstract arrangement of courses. Keep race tracks in the special highlight color.
+
+Pulse once at about D − 4.32 s with a restrained glow and about 3% expansion. Settle by D − 4.00 s. For the final four full seconds rotate the globe about 0.41 radians per second, roughly 94 degrees total. Keep the camera, name, title, actual date span, completed progress strip and all statistics stationary. The footer shows run count, race count and aggregate running pace from summed moving time divided by total running distance. For mixed sports or a non-running selection use activity count, race count and distinct active days instead. Omit pace if unavailable. Preserve readability to the last frame.
+
+SOUND, PREVIEWS AND EXPORT
+
+1. For original sound use a driving cinematic electronic instrumental around 120 BPM. Open with a soft sweep, pull the beat back during each race, resume on exit and resolve into a sustained chord at the globe pulse. Let the ending decay cleanly. Use only authorized supplied audio or original instrumental music. For supplied music inspect the waveform and align accents to the animation. Keep the exact duration. Trim and fade cleanly. If silent is selected, omit the sound version. If audio is unavailable, say so and deliver the silent cut and PNGs.
+2. Before the full render, build a labeled 2 × 2 contact sheet using the final scene, real data and resolved palette. Capture a clear mid-flight pass, the middle of the first race window, globe assembly and the settled rotating globe. With no race, substitute a second distinct flight view. Put captions outside the frames. Inspect glow peaks and text at full size and phone size. Show the sheet and the resolved date range, data source and palette unless preview is skipped. Continue automatically unless the user asked to wait for approval.
+3. Use YYYY-MM for a month or YYYY for a year. Append “-The-Journey-V4” to that date, then add the suffixes -Sound.mp4, -Silent.mp4, -Cover.png and -Previews.png. Export the cover from a settled globe frame with all statistics visible, ideally with a race route facing forward. The PNG cover must be 1080 × 1920. A silent file has no audio stream. Both cuts use identical video.
+4. Encode H.264, yuv420p, fast-start MP4, 1080 × 1920, constant 60 fps and the resolved duration, with 60 × D frames (1,200 for 20 s or 3,600 for 60 s). Use stereo AAC at 48 kHz for sound. Decode and check dimensions, frame count, sound sync, spelling, clipping, color contrast, final totals and agreement with previews. Inspect each race at start, quarter, midpoint, three quarters and end. Verify a single traversal with no retracing. Check smooth comet motion and exactly four settled seconds of globe rotation.
+5. Deliver private file links, a concise summary of verified totals, cutoff date, missing data and any substitutions. Never post or share publicly. If render tools are unavailable, report the exact limitation and distinguish any unrendered work from a finished video.
+
+EXAMPLE USER REQUESTS  /  Illustrations only
+
+Multiple races — “Last year, midnight blue, name Alex, use the attached portrait. Show all confirmed races, in miles.”
+Monochrome — “This year, black, use my profile name and photo, metric, silent.”
+Custom palette — “Last month, background #101628, primary #67E8D3, highlight #FFF0B7, name off, photo off.”

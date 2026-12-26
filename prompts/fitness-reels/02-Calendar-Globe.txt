@@ -1,0 +1,120 @@
+CALENDAR GRID TO GLOBE  /  15 seconds · 30 fps
+
+Create and deliver a finished vertical sports recap Reel. Draw the activities in a calendar grid. Gather the same paths into a rotating globe, spotlight one activity, then pulse the globe once. Use code to animate the data and render the files. This prompt stands alone.
+
+SETTINGS  /  Edit these lines or give the same choices in ordinary language.
+
+Period = ask
+Year = current
+Month = ask if needed
+Theme = default
+Display name = auto
+Profile picture = auto
+Source = Garmin Connect
+Activities = all
+Units = metric
+Audio = auto
+Corner label = auto
+Highlight = longest run
+Preview = show and continue
+
+HOW TO TAKE THE REQUEST
+
+Use the athlete’s latest explicit instructions first, then their edited settings, then the defaults. Do not read examples as choices. Parse phrases such as “April last year, orange, use my uploaded photo” directly. Ask once for unresolved essentials. For example, “Which calendar month or year should I use? You can also give me a name, photo and theme.” Skip any question already answered. If the athlete says “use defaults” with no period, choose the current calendar year. For month mode with no month, ask which month. Do not require a form.
+
+Choose one calendar month or one calendar year. Use the athlete’s local date at execution. For Year, accept current, current year, this year, last year, previous year or a four-digit year. A named month alone uses the current year. For Month, accept a name or 1–12. “This month” and “last month” resolve both fields, including the January rollover. An explicit month plus year implies month mode. A year supplied on its own implies year mode. The default Year field alone does not resolve an unanswered Period. Resolve conflicting choices before querying. Never silently use a rolling 30-day or 12-month period.
+
+Filter by each activity’s local start, from the first day inclusive to the next calendar boundary exclusive. Include leap days. For a current period include only completed activities through now, give the actual cutoff and label the recap “TO DATE” where space permits. Keep future calendar slots empty. For a future period, missing date context that changes the selection, or no matching records, explain and ask for a usable period or data. Never substitute another date. Use the resolved year for annual recaps and the month plus year for monthly recaps. Match all titles, captions, covers and filenames to the selected period. Never print the settings or placeholders on the Reel.
+
+IDENTITY AND OPTIONS
+
+• Display name can be exact text, auto or off. Auto uses the athlete’s authorized display name if known. Otherwise ask once or leave it off.
+• For Profile picture, accept an uploaded image, a named authorized profile photo, auto, initials or off. Auto prefers the user’s designated image, then an available authorized athlete portrait, then initials from the chosen name. If no image or initials are available, omit the avatar. For a specifically requested missing photo, ask for it. Crop to a circle without stretching, keep the face visible and preserve its natural colors unless asked otherwise. Reflow the header when an element is hidden. Fit long names and preserve spelling and diacritics. Never infer identity from a sample.
+
+• For Source, accept Intervals.icu, Garmin Connect, Strava or an uploaded dataset with activity summaries and routes. Honor the selected source.
+• For Activities, accept all, runs, runs + walks + hikes or an explicit sport list. The runs filter includes road, trail, treadmill, indoor and virtual running. Use the same filter for charts, counts, races and totals.
+• For Units, accept metric (km, m, min/km) or imperial (mi, ft, min/mi).
+• For Audio, accept auto, original, a user-supplied audio file or silent.
+• For Preview, accept show and continue, wait for approval or skip.
+• For Corner label, accept auto, off or custom text. Auto counts distinct source sport types before grouping, with correct singular or plural.
+• For Highlight, accept longest run, an activity ID, a date, a name or a link. For a tie choose the earliest. If there are no drawable activities, ask for route data before rendering. If the default has no runs, select the longest distance activity with a usable route and describe it accurately.
+
+THEME  /  Resolve once before drawing
+
+Default look — Cream #FFFCF4 to apricot #FFDAB8, ink #171613, muted tan rules #CBAB90, RUN #FC6412, BIKE #14A85C, SWIM #1880F0, OTHER #454443. Use the run color for the main accent.
+
+Accept “default”, a named color, a #RRGGBB value, a color list, or named roles such as background, ink, primary, secondary and highlight. Default preserves this design. For a custom theme build one coherent set of colors for the whole Reel, including the cover and previews. Explicit role assignments take priority. For an unlabeled list, take the first as primary and assign the others by contrast and hue. Derive missing roles. A supplied reference may guide the layout without overriding the chosen palette.
+
+• For a single non-neutral color, preserve its hue. Use a near-neutral tint or deep shade for the background, a contrasting ink, muted secondary text and fine rules, a saturated active stroke, a related highlight and a near-white hot core. Derive lighter and darker shades in OKLCH or a similar perceptual color space, reducing chroma where needed. Keep the default light or dark mood unless the user specifies one. For orange, use burnt orange through amber and peach. A light version can use #FFF8F0, #25160C, #B7450A and #FF781F. A dark version can use #110B08, #FFF5EC, #FF721F and #FFD18C.
+• For a single black, white or neutral gray seed or a fully neutral palette, remove all color casts from generated graphics, including glows and particles. Black uses #070707, #303030, #909090, #D6D6D6 and #FFFFFF from background through highlight. For white, reverse the lightness hierarchy. For gray, choose a light or dark surface with clear contrast. Keep the photo natural unless the user requests grayscale.
+• Apply role colors everywhere. For a custom theme derive three distinguishable sport shades in the same family, with a neutral for other sports. Use those shades on the paths, bars and legend. Also distinguish sports by labels, line weights or dash patterns. A monochrome theme must never fall back to green and blue. Check actual composited contrast across gradients. Aim for at least 4.5 to 1 for small text and 3 to 1 for large text and key strokes. Choose a darker or lighter text variant as needed. Include the final role-to-hex mapping with the preview or delivery so the theme can be reused. If a locked palette cannot work, flag the conflict. Avoid clipped glow, unreadable labels and leftover default accents.
+
+DATA AND TOTALS
+
+1. Retrieve all matching activities, including indoor, manual and zero-distance records. Page through results until the source returns an empty page or an explicit end cursor. Track activity IDs, detect repeated pages, remove duplicate records and sort by local start time. Keep separate workouts on identical routes. Count each multisport session once and avoid adding parent and leg totals together.
+2. For each activity collect ID, name, local start, sport and subtype, distance, moving and elapsed seconds, positive elevation gain, race flags and any route. Prefer a full track. Match routes by ID. Use the authorized map stream, a decoded polyline or a FIT, GPX, TCX or GeoJSON track. Read GeoJSON coordinates in longitude, latitude order. Start and end coordinates alone cannot reconstruct a route. If access fails, offer secure sign-in or an export with summaries and track files. Ask before switching sources.
+3. Calculate totals with code from the original activity summaries. Use meters and seconds internally. Sum before rounding. Keep recorded zero values. Treat non-applicable distance and climbing as zero. Flag genuinely missing measurements that could change the result. Never substitute elapsed time for missing moving time without asking. Never derive totals from the displayed geometry.
+4. Report the date range, activity count, real track count, activities without GPS and any expected tracks that failed to download. Keep those cases distinct. For failed downloads, give the dates and ask before rendering an incomplete set. Expected indoor or manual records without GPS do not block export. Include their verified summary values in the totals.
+5. Project GPS coordinates into a local metric plane, center each track and scale uniformly to preserve its shape. Retain the drawing order and any recording gaps. Resample by cumulative path length so the tip moves smoothly. Respect privacy zones. Omit map tiles, coordinates, home labels and private start markers. Use public race names only where appropriate. Never invent GPS paths.
+6. Use one progress value from 0 to 1 for each activity. At each frame sum its unrounded distance, moving seconds and gain multiplied by that progress. Count completed activities as whole numbers. Apply unit conversion only for display, using 1 mile = 1,609.344 m and 1 foot = 0.3048 m. Use two decimals for distance, H:MM:SS for time with unlimited hours, integer gain and M:SS for pace. Keep text widths stable. At the final hold, compare against an independent sum of the filtered records. If data is missing, do not present a partial figure as a verified total.
+
+SPORTS AND HIGHLIGHT
+
+- RUN includes road, trail, treadmill, indoor and virtual running.
+- BIKE includes road, gravel, mountain, indoor, trainer, virtual and other cycling activities.
+- SWIM includes pool and open-water swimming.
+- Use the OTHER color for everything else. Show each additional distance-bearing sport in a compact line, for example “WALKING  {distance} km   +   HIKING  {distance} km”. Fill in the measured distances and selected units. If needed, wrap it cleanly or group minor categories under OTHER and give the details separately.
+- Compute distance and count for each group. Retain all three main columns, including zero categories. Include zero-distance records in the overall count and applicable time and climbing. Check that the full-precision sport distances equal the total. Keep displayed values consistent to two decimals and disclose any rounding adjustment.
+- Identify the chosen highlight from the records. Verify its local date, distance, sport and track. If an explicit selection is ambiguous, ask which activity. If its route is unavailable, ask whether to use a symbolic representation or another verified activity. Never silently change the highlight.
+
+ROUTES WITHOUT GPS
+
+Draw real tracks where available. For pool swimming without GPS, draw short back-and-forth strokes, one length per 250 m with a proportional final length. For treadmill, indoor running and route-free rides, draw small, thin ovals with more laps for greater distance. A visual scale of one turn per 1.8 km is the default. Slightly offset successive laps so they remain visible. Treat the laps as symbols only.
+
+For a walk or another distance activity recorded without GPS, use a small oval in its category color. For a failed outdoor GPS download, use a symbolic oval in its sport color only with the athlete’s approval. Keep symbolic paths about one-third to one-half the size of real paths and lighter. Activities with neither distance nor GPS contribute to the counters only. Report the real and symbolic path counts separately.
+
+COMPOSITION
+
+Use a 1080 × 1920 portrait canvas. Put the circular portrait about 100 px across at the upper left near y = 115 px with a fine accent ring, followed by the display name. Use a small outlined pill with an accent dot for the optional upper-right label. Keep the header visible throughout. Use bold geometric sans serif type such as DM Sans or Inter, tabular numerals and compact uppercase labels. Allow at least 65 px on each side, extra room for right-hand controls and at least 250 px at the bottom. Test at phone size.
+
+- Place “YEAR IN SPORT” and the year or “MONTH IN SPORT” and the abbreviated month and year around y = 260 px in the text accent. Extend a fine rule to the right. During the spotlight replace the rule with a compact right-aligned caption. Fit both by measurement.
+- Reserve y = 305–1160 px for the calendar and globe. Keep empty cells visible. Use subtle separators and small labels, with unused cells outside the calendar month blank.
+- Year mode uses three columns and four rows labeled JAN to DEC in reading order. Group activities by local month. Use a typical real route radius of 74–88 px.
+- Month mode uses a seven-column calendar with Monday first, weekday headings and four to six rows as needed. Align day 1 to its true weekday. Include every actual day, including February 29 when applicable. Group activities by local day. Reserve a small top-left day number. Center tracks below it with a radius up to 38% of the shorter usable cell side. Leave future days empty and muted. Do not draw twelve month cells for a single month.
+- Put the total distance directly below the artwork, in very large, extra-wide ink numerals. Use thousands separators, two decimals and a smaller unit on the same baseline.
+- Below the total, use three equal columns with a thin sport-colored bar, the uppercase group name, its distance with unit and its count in runs, rides or swims. Add the extra sports line below.
+- Finish with smaller moving time, elevation gain and overall activity count. Use cumulative hours, minutes and seconds. Keep the bottom-right corner clear and end the text by about y = 1655 px.
+
+MOTION AT 30 FPS
+
+0.0–9.0 seconds | Draw the calendar
+Advance all populated cells in parallel. Within each cell draw activities chronologically, staggering starts and overlapping strokes. Center each shape in its cell, vary the orientation to separate repeated routes and keep its label clear. Give the live stroke a soft glow and a bright dot at its advancing tip. Fade the dot and retain completed lines in their sport colors.
+
+Animate all numerical statistics from zero using each activity’s progress and measured contribution. Keep all date labels and the header fixed. Finish every path and reach the exact totals by 9.0 seconds. Hold the full grid until 9.3 seconds.
+
+9.3–10.8 seconds | Merge the grid into a globe
+Fade the separators and calendar labels first. Stagger route departures by up to 0.27 seconds. Animate the same vertices along smooth, slightly curved paths from their cells to the rotating sphere. Maintain continuity through the transition. Keep all strokes within the artwork area.
+
+Use actual 3D geometry. Distribute route centers evenly across a sphere, for example with a Fibonacci spiral. Place each centered path on its local tangent plane and curve it onto the sphere. Rotate around a tilted axis at about 0.29 radians per second and project to the screen with mild perspective. Make far-side strokes thinner and paler, around 17% of front-side opacity, with a smooth transition at the rim.
+
+Place the globe near (519, 742) at a radius of about 385 px. Add subtle surface shading from the palette and faint curved latitude and longitude lines. Keep it abstract and let the sport-colored paths define the surface. Position the highlight so it faces the viewer around 12.2 seconds. The globe is an abstract arrangement of courses.
+
+11.0–13.5 seconds | Spotlight the highlight
+Fade the other routes to about 8% of their normal opacity while retaining a faint rotating globe. Show the chosen track prominently on the front hemisphere with an 8–10 px stroke, a soft glow and its assigned sport color or leg colors. Add a short upper-right caption such as “LONGEST RUN” with the verified date and distance underneath. Keep all final totals readable.
+
+13.5–15.0 seconds | Pulse and settle
+Begin restoring all paths around 13.3 seconds. At 13.5 seconds, frame 405 counting from zero, peak in a single luminous pulse. Expand the globe about 5%, briefly strengthen the sport colors and glow, then return smoothly to normal by about 14.7 seconds. Keep the globe rotating gently through the final frame.
+
+SOUND, PREVIEWS AND EXPORT
+
+1. Auto uses a 15-second edit of the athlete’s earlier Route Circle soundtrack if supplied or authorized and available. Otherwise use a new original electronic instrumental. Aim for accents at grid release around 9.3 s, spotlight around 11 s and pulse at 13.5 s. Use only authorized supplied audio or original instrumental music. For supplied music inspect the waveform and align accents to the animation. Keep the exact duration. Trim and fade cleanly. If silent is selected, omit the sound version. If audio is unavailable, say so and deliver the silent cut and PNGs.
+2. Before the full render, build a labeled 2 × 2 contact sheet using the final scene, real data and resolved palette. Capture 8.2 s, 10.3 s, 12.2 s and the final frame. Put captions outside the frames. Inspect glow peaks and text at full size and phone size. Show the sheet and the resolved date range, data source and palette unless preview is skipped. Continue automatically unless the user asked to wait for approval.
+3. Use YYYY-MM for a month or YYYY for a year. Append “-Calendar-Globe” to that date, then add the suffixes -Sound.mp4, -Silent.mp4, -Cover.png and -Previews.png. Export the cover from the exact globe pulse peak. The PNG cover must be 1080 × 1920. A silent file has no audio stream. Both cuts use identical video.
+4. Encode H.264, yuv420p, fast-start MP4, 1080 × 1920, constant 30 fps, 15.000 seconds and 450 frames. Use stereo AAC at 48 kHz for sound. Decode and check dimensions, frame count, sound sync, spelling, clipping, color contrast, final totals and agreement with previews. Check calendar placement, empty cells, group totals, spotlight identity and a single globe pulse.
+5. Deliver private file links, a concise summary of verified totals, cutoff date, missing data and any substitutions. Never post or share publicly. If render tools are unavailable, report the exact limitation and distinguish any unrendered work from a finished video.
+
+EXAMPLE USER REQUESTS  /  Illustrations only
+
+One chosen activity — “May 2025, teal, display name Arun, initials, spotlight my May 11 race.”
+Monochrome — “This year, black, use my profile name and photo, metric, silent.”
+Custom palette — “Last month, background #101628, primary #67E8D3, highlight #FFF0B7, name off, photo off.”
